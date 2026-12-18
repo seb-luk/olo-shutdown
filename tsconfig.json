@@ -1,41 +1,35 @@
 {
-  "include": ["src/**/*"],
-  "exclude": ["node_modules"],
-
   "compilerOptions": {
-    "rootDir": "src",
-    "outDir": "dist",
-
-    //Target and module
-    "target": "ESNext",
-    "module": "NodeNext",
-    "skipLibCheck": true,
-    "noUncheckedSideEffectImports": true,
-    "resolveJsonModule": true,
-
-    //Type checking
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022"],
+    "types": [],
     "strict": true,
-    "strictNullChecks": true,
-    "strictFunctionTypes": true,
-    "noPropertyAccessFromIndexSignature": true,
-    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "forceConsistentCasingInFileNames": true,
     "noImplicitOverride": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
-
-    //Emitted files
-    "sourceMap": true,
-    "declaration": true,
-    "declarationMap": true,
-    "newLine": "lf",
-    "removeComments": false,
-    "allowImportingTsExtensions": true,
-    "rewriteRelativeImportExtensions": true,
-
-    //Feature support
-    "emitDecoratorMetadata": true,
-    "experimentalDecorators": true,
-    "lib": ["es2022"],
-    "types": ["node", "vitest/globals"]
-  }
+    "noPropertyAccessFromIndexSignature": true,
+    "skipLibCheck": true,
+    "paths": {
+      "olo-logger": ["../olo-logger/src/index.ts"],
+      "olo-platform": ["../olo-platform/src/index.ts"]
+    }
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./tsconfig.lib.json"
+    },
+    {
+      "path": "./tsconfig.node.json"
+    },
+    {
+      "path": "./tsconfig.spec.json"
+    }
+  ]
 }
