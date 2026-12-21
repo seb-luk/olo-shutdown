@@ -48,7 +48,7 @@
     "olo-logger": "^0.2.0"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
+    "@types/node": "^26.0.0",
     "@vitest/coverage-v8": "~4.1.0",
     "typescript": "^6.0.3",
     "vite": "^8.3.0",

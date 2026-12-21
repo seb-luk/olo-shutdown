@@ -19,7 +19,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 24 # Trusted publishing needs npm 11.5.1 or newer, which Node 22 doesn't include
+          node-version: 26 # Matches the monorepo's .nvmrc. Trusted publishing needs npm 11.5.1 or newer
           registry-url: 'https://registry.npmjs.org'
 
       - name: Install dependencies
