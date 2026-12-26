@@ -8,9 +8,11 @@ const servers: Server[] = [];
 const listen = async (handler: Parameters<typeof createServer>[1] = (_, res) => res.end('ok')) => {
   const server = createServer(handler);
   servers.push(server);
+  // A connection whose request hasn't arrived counts as idle, so the specs wait for it.
+  const requested = new Promise<void>((resolve) => server.once('request', () => resolve()));
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   const { port } = server.address() as AddressInfo;
-  return { server, port };
+  return { server, port, requested };
 };
 
 const get = (port: number, agent?: Agent) =>
@@ -57,11 +59,11 @@ describe('closeServer', () => {
 
   it('lets a running request finish', async () => {
     let respond: () => void = () => {};
-    const { server, port } = await listen((_, res) => {
+    const { server, port, requested } = await listen((_, res) => {
       respond = () => res.end('late');
     });
     const response = get(port);
-    await new Promise((resolve) => setTimeout(resolve, 20));
+    await requested;
 
     let closed = false;
     const closing = closeServer(server).then(() => {
@@ -80,9 +82,9 @@ describe('closeServer', () => {
   });
 
   it('closes every connection when the signal aborts', async () => {
-    const { server, port } = await listen(() => {});
+    const { server, port, requested } = await listen(() => {});
     const response = get(port).catch((error: Error) => error);
-    await new Promise((resolve) => setTimeout(resolve, 20));
+    await requested;
     const controller = new AbortController();
 
     const closing = closeServer(server, controller.signal);
@@ -94,9 +96,9 @@ describe('closeServer', () => {
   });
 
   it('closes every connection at once when the signal has already aborted', async () => {
-    const { server, port } = await listen(() => {});
+    const { server, port, requested } = await listen(() => {});
     const response = get(port).catch((error: Error) => error);
-    await new Promise((resolve) => setTimeout(resolve, 20));
+    await requested;
 
     await closeServer(server, AbortSignal.abort());
 
